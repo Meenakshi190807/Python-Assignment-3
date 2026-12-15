@@ -1,0 +1,49 @@
+1. Bank Account Class
+Aim: To create a Bank Account class with methods to deposit, withdraw and display the account balance.
+Program
+class BankAccount:    def __init__(self, balance):        self.balance = balance    def deposit(self, amount):        self.balance += amount        print("Amount deposited successfully!")    def withdraw(self, amount):        if amount <= self.balance:            self.balance -= amount            print("Amount withdrawn successfully!")        else:            print("Insufficient balance!")    def display_balance(self):        print("Available Balance: Rs.", self.balance)account = BankAccount(5000)account.display_balance()account.deposit(2000)account.display_balance()account.withdraw(1000)account.display_balance()
+
+Output
+Available Balance: Rs. 5000
+Amount deposited successfully!
+Available Balance: Rs. 7000
+Amount withdrawn successfully!
+Available Balance: Rs. 6000
+
+2. Library Management System (OOP)
+Aim: To develop a Library Management System using OOP concepts to add, remove, issue and return books.
+Program
+class Library:    def __init__(self):        self.books = ["Python", "Java", "C Programming"]    def add_book(self, book):        self.books.append(book)        print(book, "added successfully!")    def remove_book(self, book):        if book in self.books:            self.books.remove(book)            print(book, "removed successfully!")        else:            print("Book not found!")    def issue_book(self, book):        if book in self.books:            self.books.remove(book)            print(book, "issued successfully!")        else:            print("Book is not available!")    def return_book(self, book):        self.books.append(book)        print(book, "returned successfully!")    def display_books(self):        print("Available Books:", self.books)library = Library()library.display_books()library.add_book("Data Structures")library.issue_book("Python")
+
+Output
+Available Books: ['Python', 'Java', 'C Programming']
+
+Data Structures added successfully!
+Python issued successfully!
+Python returned successfully!
+Java removed successfully!
+
+Available Books: ['C Programming', 'Data Structures', 'Python']
+
+3. Calculator Class with Exception Handling
+Aim: To create a Calculator class using exception handling to perform arithmetic operations.
+Program
+class Calculator:    def add(self, a, b):        return a + b    def subtract(self, a, b):        return a - b    def multiply(self, a, b):        return a * b    def divide(self, a, b):        try:            return a / b        except ZeroDivisionError:            return "Error: Division by zero is not allowed!"calc = Calculator()a = float(input("Enter first number: "))b = float(input("Enter second number: "))print("Addition:", calc.add(a, b))print("Subtraction:", calc.subtract(a, b))print("Multiplication:", calc.multiply(a, b))print("Division:", calc.divide(a, b))
+
+Output
+Enter first number: 20
+Enter second number: 5
+
+Addition: 25.0
+Subtraction: 15.0
+Multiplication: 100.0
+Division: 4.0
+
+Exception Handling Output
+Enter first number: 20
+Enter second number: 0
+
+Addition: 20.0
+Subtraction: 20.0
+Multiplication: 0.0
+Division: Error: Division by zero is not allowed!
