@@ -1,0 +1,39 @@
+Billing System (OOP-Based)
+Aim: To develop a Billing System using Object-Oriented Programming concepts with Product and Bill classes to calculate product prices, tax and display the final bill in tabular format.
+Program
+class Product:    def __init__(self, name, price, quantity):        self.name = name        self.price = price        self.quantity = quantity    def total_price(self):        return self.price * self.quantityclass Bill:    def __init__(self):        self.products = []        self.tax_rate = 5    def add_product(self, product):        self.products.append(product)    def calculate_total(self):        total = 0        for product in self.products:            total += product.total_price()        return total    def display_bill(self):        print("\n========== FINAL BILL ==========")        print("{:<15} {:<10} {:<10} {:<10}".format(            "Product", "Price", "Quantity", "Total"))        print("-" * 48)        for product in self.products:            print("{:<15} {:<10.2f} {:<10} {:<10.2f}".format(                product.name,                product.price,                product.quantity,
+
+Output
+Enter number of products: 3
+
+Product 1
+Enter product name: Pen
+Enter price: 10
+Enter quantity: 5
+
+Product 2
+Enter product name: Notebook
+Enter price: 50
+Enter quantity: 3
+
+Product 3
+Enter product name: Pencil
+Enter price: 5
+Enter quantity: 4
+
+
+========== FINAL BILL ==========
+Product         Price      Quantity   Total
+------------------------------------------------
+Pen             10.00      5          50.00
+Notebook        50.00      3          150.00
+Pencil          5.00       4          20.00
+------------------------------------------------
+Subtotal: Rs. 220.0
+Tax (5%): Rs. 11.0
+Grand Total: Rs. 231.0
+================================
+Thank you! Visit Again.
+
+Result
+Thus, the Bank Account Class, Library Management System, Calculator with Exception Handling and Billing System mini project were implemented.
